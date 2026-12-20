@@ -82,7 +82,7 @@ func buildUMLTitle(
 	title string,
 ) string {
 	s := snippetUMLTitle
-	s = strings.Replace(s, paramTitle, title, -1)
+	s = strings.ReplaceAll(s, paramTitle, title)
 	return s
 }
 
@@ -102,11 +102,11 @@ func buildSkinParamShape(
 	shape string,
 ) string {
 	s := snippetSkinParamShape
-	s = strings.Replace(s, paramShapeStyle, name, -1)
-	s = strings.Replace(s, paramBackgroundColor, toHex(backgroundColor), -1)
-	s = strings.Replace(s, paramFontColor, toHex(fontColor), -1)
-	s = strings.Replace(s, paramBorderColor, toHex(borderColor), -1)
-	s = strings.Replace(s, paramShape, shape, -1)
+	s = strings.ReplaceAll(s, paramShapeStyle, name)
+	s = strings.ReplaceAll(s, paramBackgroundColor, toHex(backgroundColor))
+	s = strings.ReplaceAll(s, paramFontColor, toHex(fontColor))
+	s = strings.ReplaceAll(s, paramBorderColor, toHex(borderColor))
+	s = strings.ReplaceAll(s, paramShape, shape)
 	return s
 }
 
@@ -117,19 +117,19 @@ func buildComponent(
 	group string,
 ) string {
 	s := snippetComponent
-	s = strings.Replace(s, paramShape, shape, -1)
-	s = strings.Replace(s, paramShapeStyle, shapeStyle, -1)
-	s = strings.Replace(s, paramComponentID, c.ID, -1)
-	s = strings.Replace(s, paramComponentName, c.Name, -1)
-	s = strings.Replace(s, paramComponentKind, c.Kind, -1)
-	s = strings.Replace(s, paramComponentDescription, c.Description, -1)
-	s = strings.Replace(s, paramGroupName, group, -1)
+	s = strings.ReplaceAll(s, paramShape, shape)
+	s = strings.ReplaceAll(s, paramShapeStyle, shapeStyle)
+	s = strings.ReplaceAll(s, paramComponentID, c.ID)
+	s = strings.ReplaceAll(s, paramComponentName, c.Name)
+	s = strings.ReplaceAll(s, paramComponentKind, c.Kind)
+	s = strings.ReplaceAll(s, paramComponentDescription, c.Description)
+	s = strings.ReplaceAll(s, paramGroupName, group)
 
 	technology := c.Technology
 	if technology != "" {
 		technology = ":" + technology
 	}
-	s = strings.Replace(s, paramComponentTechnology, technology, -1)
+	s = strings.ReplaceAll(s, paramComponentTechnology, technology)
 
 	return s
 }
@@ -140,9 +140,9 @@ func buildComponentConnection(
 	lineColor color.Color,
 ) string {
 	s := snippetComponentConnection
-	s = strings.Replace(s, paramComponentIDFrom, fromID, -1)
-	s = strings.Replace(s, paramComponentIDTo, toID, -1)
-	s = strings.Replace(s, paramLineColor, toHex(lineColor), -1)
+	s = strings.ReplaceAll(s, paramComponentIDFrom, fromID)
+	s = strings.ReplaceAll(s, paramComponentIDTo, toID)
+	s = strings.ReplaceAll(s, paramLineColor, toHex(lineColor))
 	return s
 }
 
