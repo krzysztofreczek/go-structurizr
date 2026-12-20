@@ -4,10 +4,13 @@ import (
 	"image/color"
 	"os"
 
-	"github.com/jaegertracing/jaeger/cmd/collector/app"
+	"github.com/jaegertracing/jaeger/examples/hotrod/pkg/log"
+	"github.com/jaegertracing/jaeger/examples/hotrod/services/frontend"
 	"github.com/krzysztofreczek/go-structurizr/pkg/model"
 	"github.com/krzysztofreczek/go-structurizr/pkg/scraper"
 	"github.com/krzysztofreczek/go-structurizr/pkg/view"
+	"go.opentelemetry.io/otel"
+	"go.uber.org/zap"
 )
 
 var (
@@ -22,8 +25,7 @@ var (
 func main() {
 	s := buildScraper()
 
-	collector := app.New(&app.CollectorParams{})
-	svcStructure := s.Scrape(collector)
+	svcStructure := s.Scrape(buildHotRODFrontend())
 
 	f, err := os.Create(".out/output.mmd")
 	if err != nil {
@@ -39,6 +41,19 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+}
+
+func buildHotRODFrontend() *frontend.Server {
+	return frontend.NewServer(
+		frontend.ConfigOptions{
+			FrontendHostPort: "127.0.0.1:8080",
+			DriverHostPort:   "127.0.0.1:8081",
+			CustomerHostPort: "127.0.0.1:8082",
+			RouteHostPort:    "127.0.0.1:8083",
+		},
+		otel.GetTracerProvider(),
+		log.NewFactory(zap.NewNop()),
+	)
 }
 
 func buildScraper() scraper.Scraper {
@@ -111,7 +126,7 @@ func buildScraperRuleForAuxiliaryComponents() scraper.Rule {
 
 func buildView() view.View {
 	return view.NewView().
-		WithTitle("Components: Jaeger Collector").
+		WithTitle("Components: HotROD Frontend").
 		WithDiagramType(view.DiagramMermaid).
 		WithRootComponentTag("APP").
 		WithComponentStyle(
