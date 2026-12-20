@@ -38,7 +38,7 @@ func (s *scraper) resolveScrapingStrategy(v reflect.Value) scrapingStrategy {
 	switch v.Kind() {
 	case reflect.Interface:
 		return s.scrapeInterfaceStrategy
-	case reflect.Ptr:
+	case reflect.Pointer:
 		return s.scrapePointerStrategy
 	case reflect.Map:
 		return s.scrapeMapStrategy
@@ -101,10 +101,7 @@ func (s *scraper) scrapeMapStrategy(
 	s.debug(v, "map scraping strategy applied: each of map elements will be scraped")
 
 	iterator := v.MapRange()
-	for {
-		if !iterator.Next() {
-			break
-		}
+	for iterator.Next() {
 		s.scrape(iterator.Value(), parentID, level)
 	}
 }

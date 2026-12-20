@@ -29,7 +29,7 @@ func toScraperRules(c yaml.Config) ([]Rule, error) {
 
 					for i, g := range groups {
 						placeholder := fmt.Sprintf("{%d}", i)
-						name = strings.Replace(name, placeholder, g, -1)
+						name = strings.ReplaceAll(name, placeholder, g)
 					}
 					info[0] = name
 
